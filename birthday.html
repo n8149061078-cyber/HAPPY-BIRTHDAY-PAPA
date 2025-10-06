@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>HAPPY BIRTHDAY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: lightsalmon;
+            font-family: sans-serif;
+        }
+
+        h1 {
+            font-size: 10vh;
+            text-align: center;
+            margin-top: 30px;
+            color: crimson;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+        }
+
+        .card {
+            width: 300px;
+            height: 200px;
+            background: #000;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            padding: 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card .default-card-text {
+            display: block;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .card .hover-content {
+            display: none;
+            color: #f9a825;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            overflow-y: auto;
+            padding: 20px;
+            width: 80vw;
+            max-width: 900px;
+            height: 80vh;
+            background-color: #6a1b9a;
+            border-radius: 25px;
+            box-shadow: 0 8px 24px rgba(106, 27, 154, 0.7);
+        }
+
+        .card:hover {
+            background-color: transparent;
+            position: fixed;
+            top: 20vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 80vh;
+            z-index: 999;
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            animation: popout 0.5s cubic-bezier(.68, -0.55, .27, 1.55);
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .card:hover .default-card-text {
+            display: none;
+        }
+
+        .card:hover .hover-content {
+            display: flex;
+        }
+
+        .hover-message {
+            font-size: 1.2rem;
+            color: #fffbd1;
+            font-weight: normal;
+            max-width: 700px;
+            text-align: center;
+            margin: 20px auto;
+        }
+
+        @keyframes popout {
+            0% {
+                transform: translateX(-50%) scale(1);
+            }
+
+            60% {
+                transform: translateX(-50%) scale(1.08);
+            }
+
+            80% {
+                transform: translateX(-50%) scale(1.03);
+            }
+
+            100% {
+                transform: translateX(-50%) scale(1);
+            }
+        }
+
+        /* Balloons */
+        .balloons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 40px;
+            height: 60px;
+            border-radius: 50% 50% 45% 45%;
+            background: red;
+            animation: float 10s infinite ease-in;
+            opacity: 0.8;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            width: 2px;
+            height: 40px;
+            background: #555;
+            transform: translateX(-50%);
+        }
+
+        .red {
+            background: #ff4c4c;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .blue {
+            background: #4caeff;
+            left: 30%;
+            animation-delay: 2s;
+        }
+
+        .green {
+            background: #4cff4c;
+            left: 50%;
+            animation-delay: 4s;
+        }
+
+        .yellow {
+            background: #ffee4c;
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .purple {
+            background: #c44cff;
+            left: 85%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translateY(-600px) rotate(10deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-1200px) rotate(-10deg);
+                opacity: 0;
+            }
+        }
+
+        /* Alternating photo sections inside hover box */
+        .photo-section {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .photo-section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .photo-section img {
+            width: 300px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .photo-section:hover img {
+            transform: scale(1.05);
+        }
+
+        .caption {
+            padding: 20px;
+            max-width: 400px;
+            font-size: 1.2rem;
+            color: #fffbd1;
+            text-align: left;
+        }
+
+        /* Responsive for smaller screens */
+        @media (max-width: 768px) {
+            .photo-section {
+                flex-direction: column !important;
+                text-align: center;
+            }
+
+            .caption {
+                max-width: 100%;
+                padding: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>HAPPY BIRTHDAY PAPA!!</h1>
+
+    <!-- 🎈 Balloons -->
+    <div class="balloons">
+        <div class="balloon red"></div>
+        <div class="balloon blue"></div>
+        <div class="balloon green"></div>
+        <div class="balloon yellow"></div>
+        <div class="balloon purple"></div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <!-- Before Hover -->
+            <span class="default-card-text">HOVER HERE FOR SURPRISE 🎁</span>
+
+            <!-- Hover Content with alternating photos -->
+            <div class="hover-content">
+                <div class="photo-section">
+                    <img src="1.jpg" alt="Birthday Memory 1" />
+                    <div class="caption">Throwback to a beautiful day together. </div>
+                </div>
+                <div class="photo-section">
+                    <img src="2.jpg" alt="Birthday Memory 2" />
+                    <div class="caption">Celebrating happiness and love. 🎈</div>
+                </div>
+                <div class="photo-section">
+                    <img src="3.jpg" alt="Birthday Memory 3" />
+                    <div class="caption">Family moments are forever. ❤️</div>
+                </div>
+                <div class="photo-section">
+                    <img src="4.jpg" alt="Birthday Memory 4" />
+                    <div class="caption">Papa, you’re our real-life superhero! 🦸‍♂️</div>
+                </div>
+                <div class="photo-section">
+                    <img src="5.jpg" alt="Birthday Memory 5" />
+                    <div class="caption">To many more smiles like this. 🥳</div>
+                </div>
+
+                <p class="hover-message">
+                    Wishing you endless happiness, great health, and all the love in the world. Thank you for being the
+                    best dad ever!
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
